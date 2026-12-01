@@ -1,42 +1,40 @@
-#include <stdio.h>
+#include <stdio.h> 
 #include <stdlib.h>
 
-int main () {
+int main(){
 
-    int N;
-    printf("Digite o tamanho das sequencias: ");
+    int N, *vetor = malloc(sizeof(int) * N), B, X;
+
+    printf("\nTamanho do vetor: ");
     scanf("%d", &N);
-
-    int *seq1 = malloc(sizeof(int) * N);
-    int *seq2 = malloc(sizeof(int) * N);
-    int *seq_resultado = malloc(sizeof(int)* N);
-
-    if (seq1 == NULL || seq2 == NULL || seq_resultado == NULL){
-        printf("Erro ao alocar memoria!");
-        exit(1);
-    }
     
     for(int i = 0; i < N; i++){
-        printf("\nDigite o valor para a posicao [%d] da sequencia 1: ", i);
-        scanf("%d", &seq1[i]);
+        printf("\nPosicao [%d] do vetor: ", i);
+        scanf("%d", &vetor[i]);
     }
 
-      for(int i = 0; i < N; i++){
-        printf("\nDigite o valor para a posicao [%d] da sequencia 2: ", i);
-        scanf("%d", &seq2[i]);
-
+    printf("\nQuantidade de buscas desejadas: ");
+    scanf("%d", &B);
+    int aux =0;
+    printf("\nBuscando------ \n");
+    for(int i = 0; i < B; i++){
+        printf("Digite o valor a ser encontrado: ");
+        scanf("%d", &X);
+        aux = 0;
+        for(int i = 0; i < N; i++){
+            if(X == vetor[i]){
+                aux = 1;
+            }
+        }
+        if(aux == 0){
+            printf("\nNAO");
+        }
+        else{
+            printf("\n%d", X);
+        }
     }
 
-    printf("\nResultado: ");
-    for(int i = 0; i < N; i++){
-        seq_resultado[i] = seq1[i] + seq2[N - i - 1];
-        printf("%d ", seq_resultado[i]);
-    }
+    free(vetor);
 
-    free(seq1);
-    free(seq2);
-    free(seq_resultado);
-
-    return 0;
 
 }
