@@ -1,50 +1,27 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+struct listaDupla {
+    int info;
+    struct ListaDupla *prox;
+    struct ListaDupla *ant;
+};
 
-int verificar_espelhado(int valor, int contagem){
+typedef struct listaDupla ListaDupla;
 
-    int original, espelhado, digito;
-    original = valor;
+int buscar_posicao (ListaDupla *l, int elemento){
+    ListaDupla *aux = l;
+    int posicao = 0;
     
-    espelhado = 0;
-
-    while(original > 0){
-        digito = original % 10;
-        espelhado = (espelhado * 10) + digito;
-        original = original / 10;
+    while(aux != NULL){
+        if(aux->info == elemento){
+            return posicao;
+        }
+        aux = aux->prox;
+        posicao++;
     }
 
-    if (valor == espelhado){
-        return contagem++;
-    }
-
+    return -1;
+    
 }
 
-
-int main(){
-
-    int N;
-    printf("Digite a quantidade de numeros do conjunto: ");
-    scanf("%d", &N);
-
-    int *conjunto = malloc(sizeof(int) * N);
-
-    int contador = 0;
-    for(int i = 0; i < N; i++){
-        printf("Digite um valor para fazer a verificacao: ");
-        scanf("%d", &conjunto[i]);
-
-        contador = verificar_espelhado(conjunto[i], contador);
-    }
-
-    if(contador == 0){
-        printf("Nenhum numero espelhado\n");
-
-    } else {
-        printf("Numeros espelhados: %d\n", contador);
-    }
-    free(conjunto);
-
-    return 0;
-}
